@@ -1,0 +1,53 @@
+{
+  "name": "Jorani",
+  "slug": "jorani",
+  "categories": [
+    25
+  ],
+  "date_created": "2026-12-01",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 80,
+  "documentation": "https://github.com/jorani/jorani#installation",
+  "website": "https://jorani.org/",
+  "repository": "https://github.com/jorani/jorani",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/jorani.webp",
+  "description": "Jorani is an open source leave management system. It covers leave requests and approvals, leave balances, a planning calendar and a REST API for integrations.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/jorani.sh",
+      "config_path": "/etc/nginx/jorani-env.conf",
+      "resources": {
+        "cpu": 2,
+        "ram": 1024,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "jorani",
+    "password": "jorani"
+  },
+  "notes": [
+    {
+      "text": "Change the default login (jorani / jorani) after the first sign-in.",
+      "type": "warning"
+    },
+    {
+      "text": "Settings such as SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASSWORD are fastcgi_param lines in /etc/nginx/jorani-env.conf (keys as in the upstream .env); reload nginx after editing. Database credentials are also in /opt/jorani.env.",
+      "type": "info"
+    }
+  ],
+  "app_vars": []
+}
