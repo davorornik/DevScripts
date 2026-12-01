@@ -1,0 +1,49 @@
+{
+  "name": "Urlaubsverwaltung",
+  "slug": "urlaubsverwaltung",
+  "categories": [
+    25
+  ],
+  "date_created": "2026-12-01",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8080,
+  "documentation": "https://github.com/urlaubsverwaltung/urlaubsverwaltung/tree/main/docs",
+  "website": "https://urlaubsverwaltung.cloud/",
+  "repository": "https://github.com/urlaubsverwaltung/urlaubsverwaltung",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/urlaubsverwaltung.webp",
+  "description": "Urlaubsverwaltung is an open source leave management application for teams. It handles leave requests, approvals, and vacation and sick-day tracking, and uses an external OpenID Connect provider for sign-in.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/urlaubsverwaltung.sh",
+      "config_path": "/opt/urlaubsverwaltung.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Sign-in needs an OpenID Connect provider. Fill in the CHANGE-ME values in /opt/urlaubsverwaltung.env (the OIDC client needs the scopes openid, profile and email and the redirect URI <app-url>/login/oauth2/code/oidc), then restart the service. Set SPRING_MAIL_*, UV_MAIL_* and UV_MAIL_APPLICATION_URL there as well.",
+      "type": "warning"
+    }
+  ],
+  "app_vars": []
+}
